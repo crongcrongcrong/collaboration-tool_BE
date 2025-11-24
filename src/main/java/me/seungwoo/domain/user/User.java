@@ -1,11 +1,10 @@
 package me.seungwoo.domain.user;
 
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
+import lombok.*;
+
 import java.util.List;
 
-import lombok.Setter;
 import me.seungwoo.domain.project.Project;
 import me.seungwoo.domain.projectUser.ProjectUser;
 import me.seungwoo.domain.shortcut.Shortcut;
@@ -15,15 +14,14 @@ import me.seungwoo.domain.post.Post;
 @Table(name = "users")
 @Getter
 @Setter
+@AllArgsConstructor
 @NoArgsConstructor
+@Builder
 public class User {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long userPk;
-
-    @Column(nullable = false, unique = true)
-    private String id;
 
     @Column(nullable = false)
     private String password;
@@ -40,8 +38,7 @@ public class User {
     private String field;
 
 
-    public User(String id, String password, String name, String email, String phone, String field) {
-        this.id = id;
+    public User(String password, String name, String email, String phone, String field) {
         this.password = password;
         this.name = name;
         this.email = email;
